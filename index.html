@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="SkyCast: live weather, hourly and 7-day forecasts, and air quality, powered by Open-Meteo.">
+<meta name="theme-color" content="#0f1b2d">
+<title>SkyCast | Weather Forecast</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌤️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to forecast</a>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span aria-hidden="true">🌤️</span><h1>SkyCast</h1></div>
+    <form id="search-form" class="search" autocomplete="off" role="search">
+      <input id="search-input" type="text" placeholder="Search for a city" aria-label="Search for a city" role="combobox" aria-expanded="false" aria-controls="suggestions">
+      <button type="submit" class="icon-btn" aria-label="Search">🔍</button>
+      <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+    </form>
+    <div class="actions">
+      <button id="locate-btn" class="icon-btn" title="Use my location" aria-label="Use my location">📍</button>
+      <button id="unit-btn" class="pill-btn" title="Switch units" aria-label="Switch units">°C</button>
+      <button id="theme-btn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <nav id="places" class="places" aria-label="Saved and recent places" hidden></nav>
+
+  <div id="loader" class="status" role="status" hidden>
+    <div class="skeleton hero-sk"></div>
+    <div class="sk-grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </div>
+  <div id="error" class="status error" role="alert" hidden>
+    <h2>Something went wrong</h2>
+    <p id="error-text"></p>
+    <button id="retry-btn" class="pill-btn">Try again</button>
+  </div>
+  <div id="offline" class="banner" hidden>You're offline. Showing the last saved forecast.</div>
+
+  <main id="content" hidden>
+    <section class="card hero" aria-labelledby="place-name">
+      <div class="hero-main">
+        <div class="hero-head">
+          <div>
+            <h2 id="place-name">-</h2>
+            <p id="place-date" class="muted"></p>
+          </div>
+          <button id="fav-btn" class="icon-btn" aria-pressed="false" aria-label="Save this place" title="Save this place">☆</button>
+        </div>
+        <div class="hero-temp"><span id="hero-icon" aria-hidden="true"></span><span id="hero-temp">--</span></div>
+        <p id="hero-desc" class="hero-desc"></p>
+        <p id="hero-feels" class="muted"></p>
+        <p id="hero-tip" class="tip"></p>
+      </div>
+      <dl class="hero-side">
+        <div><dt>High</dt><dd id="hero-high">--</dd></div>
+        <div><dt>Low</dt><dd id="hero-low">--</dd></div>
+        <div><dt>Sunrise</dt><dd id="hero-sunrise">--</dd></div>
+        <div><dt>Sunset</dt><dd id="hero-sunset">--</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="chart-title">
+      <div class="card-head">
+        <h3 id="chart-title">Next 24 hours</h3>
+        <div class="seg" role="tablist" aria-label="Chart metric">
+          <button class="seg-btn on" data-metric="temp" role="tab" aria-selected="true">Temp</button>
+          <button class="seg-btn" data-metric="rain" role="tab" aria-selected="false">Rain</button>
+          <button class="seg-btn" data-metric="wind" role="tab" aria-selected="false">Wind</button>
+        </div>
+      </div>
+      <div id="chart" class="chart" aria-label="Hourly chart"></div>
+      <div id="hourly" class="hourly" tabindex="0" aria-label="Hourly forecast"></div>
+    </section>
+
+    <section class="grid" aria-label="Weather details">
+      <article class="card stat"><h3>Humidity</h3><p id="st-humidity">--</p><small id="st-humidity-note"></small></article>
+      <article class="card stat"><h3>Wind</h3><p id="st-wind">--</p><small id="st-wind-note"></small><div class="compass" id="compass" aria-hidden="true"><i></i></div></article>
+      <article class="card stat"><h3>Pressure</h3><p id="st-pressure">--</p><small id="st-pressure-note"></small></article>
+      <article class="card stat"><h3>UV index</h3><p id="st-uv">--</p><small id="st-uv-note"></small><div class="meter"><i id="uv-bar"></i></div></article>
+      <article class="card stat"><h3>Visibility</h3><p id="st-vis">--</p><small>Current hour</small></article>
+      <article class="card stat"><h3>Cloud cover</h3><p id="st-cloud">--</p><small>Sky coverage</small></article>
+      <article class="card stat"><h3>Precipitation</h3><p id="st-precip">--</p><small id="st-precip-note"></small></article>
+      <article class="card stat"><h3>Air quality</h3><p id="st-aqi">--</p><small id="st-aqi-note"></small><div class="meter"><i id="aqi-bar"></i></div></article>
+    </section>
+
+    <section class="card" aria-labelledby="daily-title">
+      <h3 id="daily-title" class="card-title">7-day forecast</h3>
+      <ul id="daily" class="daily"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Free for non-commercial use.</footer>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
